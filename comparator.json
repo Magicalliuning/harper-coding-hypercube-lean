@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "HarperCoding.harper_coding_main",
+    "HarperCoding.harper_coding_r_eq_two",
+    "HarperCoding.energy_comparison",
+    "HarperCoding.rearrangement_energy_le",
+    "HarperCoding.cycle_space_projection_bound",
+    "HarperCoding.binary_not_optimal_for_r_gt_two"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

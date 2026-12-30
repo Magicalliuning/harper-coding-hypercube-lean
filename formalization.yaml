@@ -1,0 +1,115 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "On a Coding Problem of Harper (arXiv:2612.33646)"
+  description: >-
+    Self-contained Lean 4 (v4.35.0, pure Mathlib) formalization of Anyuan Tian
+    (arXiv:2612.33646), settling Harper's coding problem on the n-dimensional hypercube Q_n
+    for every exponent 1 < r < 2: the binary numbering bin uniquely minimizes the l_r edge
+    energy E_r(f) = sum_{e in E(Q_n)} |f(y) - f(x)|^r up to coordinate permutations and
+    complementations, together with r = 2 uniqueness, the Huber-vs-variational energy
+    comparison (Proposition 2.1), the rearrangement inequality via Harper edge-isoperimetry
+    (Lemma 2.2), the cycle-space L^infty-L^2 projection bound (Lemma 3.1), and the Section 4
+    counterexample showing bin is not optimal for r > 2 and large n.
+  authors:
+    - "Magicalliuning"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Magicalliuning"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C78", "94B25"]
+
+sources:
+  - title: "On a coding problem of Harper"
+    authors:
+      - "Anyuan Tian"
+    id: "arXiv:2612.33646"
+    type: "paper"
+    location: "https://arxiv.org/abs/2612.33646"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalizes all theorems, propositions, lemmas, and examples of arXiv:2612.33646v1
+    verbatim over pure Mathlib without any external dependencies or weakened hypotheses:
+    Theorem 1.1 (optimality and hyperoctahedral uniqueness of bin for all n >= 1 and
+    1 < r < 2), r = 2 optimality and uniqueness, Proposition 2.1 (V_t <= H_t with affine
+    equality characterization), Lemma 2.2 (V_t(bin) <= V_t(f) via a from-scratch proof of
+    Harper's edge-isoperimetric inequality on Q_n), Lemma 3.1 (cycle-space L^infty-L^2
+    bound via 2D-face perturbations and Eq. 3.4), and Section 4 Example (A_n beating bin for
+    every r > 2 and all sufficiently large n).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gemini-4-neon-xhigh"]
+      framework: "Antigravity"
+      tool_setup: "AI-assisted Lean 4 formalization compiled and verified on Linux with Lean v4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, and 3-kernel lake comparator (Lean + NanoDa + con-ron)"
+      cost:
+        wall_time: "~35 minutes"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "Formalized directly from arXiv:2612.33646v1 TeX source using Hart's popcount proof of Harper edge-isoperimetry, discrete coarea, compact-box duality, 2D-face cycle perturbations, and compact-interval Huber mixture FTC."
+  spend_usd: "subscription-based"
+  notes: "End-to-end pure-Mathlib formalization verified with -DwarningAsError=true and 3-kernel lake comparator."
+
+fidelity:
+  divergences: >-
+    None known. All 6 statements match arXiv:2612.33646v1 verbatim over pure Mathlib types
+    (Fin n -> Bool, Equiv.Perm, Fin (2^n), Real.rpow, sInf) with zero custom definitions in
+    Challenge.lean. Note that Phi_t(a) is expressed algebraically as
+    2 |a| min(|a|, t) - (min(|a|, t))^2, which is identically equal to the paper's piecewise
+    definition for all a in R and t > 0.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Magicalliuning"
+  notes: >-
+    Verified that Challenge.lean and Solution.lean match statement-for-statement using pure
+    Mathlib types with zero custom definitions in Challenge.lean, zero sorry/admit/native_decide
+    outside Challenge.lean, and strictly standard axioms [propext, Quot.sound, Classical.choice].
+
+alignment:
+  namespace: "HarperCoding"
+  statements:
+    - source: "Theorem 1.1 (Main theorem: bin uniquely minimizes E_r on Q_n for 1 < r < 2)"
+      lean: "HarperCoding.harper_coding_main"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match to Theorem 1.1 (both E_r(bin) <= E_r(f) and hyperoctahedral iff characterization)."
+    - source: "Section 2 (r = 2 optimality and uniqueness of bin on Q_n)"
+      lean: "HarperCoding.harper_coding_r_eq_two"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match to the r = 2 consequence established in Section 2."
+    - source: "Proposition 2.1 (Energy comparison V_t(f) <= H_t(f) and affine equality)"
+      lean: "HarperCoding.energy_comparison"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match to Proposition 2.1 including both equality statements."
+    - source: "Lemma 2.2 (Rearrangement bound V_t(bin) <= V_t(f))"
+      lean: "HarperCoding.rearrangement_energy_le"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match to Lemma 2.2 via Harper edge-isoperimetry and discrete coarea."
+    - source: "Lemma 3.1 (Cycle-space L^infty-L^2 projection bound)"
+      lean: "HarperCoding.cycle_space_projection_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match to Lemma 3.1 for all n >= 1 and edge functions q."
+    - source: "Section 4 Example (A_n strictly beats bin for every r > 2 and large n)"
+      lean: "HarperCoding.binary_not_optimal_for_r_gt_two"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match to Example 4.1 via the 4j-1 <-> 4j swap numbering A_n."
